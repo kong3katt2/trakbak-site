@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Trakbak screens scam texts and calls, logs them as hashed evidence, and helps you file reports with authorities. Coming soon at trakbak.net." />
+<link rel="icon" href="data:," />
+<title>Trakbak — Scam texts, screened. Evidence, kept. | trakbak.net</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f5f6;
+    --bg-2:#e9eff1;
+    --surface:#ffffff;
+    --surface-2:#eef3f4;
+    --ink:#0f1e27;
+    --ink-2:#243842;
+    --muted:#5b6f79;
+    --line:#d5dfe3;
+    --navy:#0a1c28;
+    --navy-2:#102a3a;
+    --teal:#0a7a64;
+    --teal-dark:#065c4b;
+    --teal-bright:#14b891;
+    --red:#b42318;
+    --red-bg:#fdf0ee;
+    --amber:#9a6a12;
+    --amber-bg:#fdf6e0;
+    --green-bg:#e6f4ef;
+    --radius:18px;
+    --font:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a141b;
+      --bg-2:#0d1a23;
+      --surface:#12232f;
+      --surface-2:#162a38;
+      --ink:#e9f1f4;
+      --ink-2:#c8d8de;
+      --muted:#93a9b3;
+      --line:#243c4a;
+      --red-bg:#3a1d1a;
+      --amber-bg:#332a12;
+      --green-bg:#123128;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0; font-family:var(--font); background:var(--bg); color:var(--ink);
+    line-height:1.55; font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, [role="button"], select, summary, a.btn, input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  a{color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ a{color:var(--teal-bright)} }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; gap:18px; padding:10px 0}
+  .wordmark{font-weight:900; letter-spacing:.14em; font-size:20px; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; min-height:44px}
+  .wordmark .mark{
+    width:34px; height:34px; border-radius:9px; background:var(--navy); color:#fff;
+    display:grid; place-items:center; font-family:var(--mono); font-weight:600; font-size:15px; letter-spacing:0;
+    border:2px solid var(--teal-bright);
+  }
+  .wordmark small{font-family:var(--mono); font-weight:500; letter-spacing:0; font-size:11px; color:var(--muted); display:block; line-height:1}
+  .nav nav{margin-left:auto; display:flex; gap:4px; align-items:center; flex-wrap:wrap}
+  .nav nav a{
+    color:var(--ink-2); text-decoration:none; font-weight:600; font-size:15px;
+    padding:10px 12px; border-radius:10px; display:inline-flex; align-items:center;
+  }
+  .nav nav a:hover{background:var(--surface-2)}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:700; font-size:16px; text-decoration:none; border-radius:12px;
+    padding:12px 20px; border:1px solid transparent; cursor:pointer; font-family:var(--font);
+    transition:transform .12s ease, background .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal); color:#fff}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn-light{background:#fff; color:var(--navy)}
+  .btn-nav{padding:10px 16px; font-size:15px}
+  @media (max-width:720px){ .nav nav a:not(.btn){display:none} }
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--navy); color:#eaf3f5; overflow:hidden}
+  .hero .wrap{display:grid; grid-template-columns:1.08fr .92fr; gap:44px; padding:56px 20px 64px; align-items:center}
+  @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr; padding:40px 20px 48px} }
+  .domain-line{
+    font-family:var(--mono); font-size:13px; letter-spacing:.06em; color:#9fd8c8;
+    display:inline-flex; align-items:center; gap:8px; border:1px solid #1e4356;
+    padding:7px 12px; border-radius:999px; background:var(--navy-2); margin:0 0 20px;
+  }
+  .domain-line .dot{width:8px; height:8px; border-radius:50%; background:var(--teal-bright)}
+  h1{font-size:clamp(38px, 5.6vw, 58px); line-height:1.04; font-weight:900; letter-spacing:-.015em; margin:0 0 18px}
+  h1 .hl{color:var(--teal-bright)}
+  .hero p.lede{font-size:19px; line-height:1.6; color:#c3d6dd; margin:0 0 28px; max-width:34em}
+  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:26px}
+  .hero-note{font-size:14px; color:#8fb0bd; margin:0; max-width:36em}
+  .hero-note strong{color:#d7e7ec}
+
+  /* Phone mock */
+  .phone-zone{display:flex; justify-content:center}
+  .phone{
+    width:min(330px, 92vw); background:#060f16; border:1px solid #274b61; border-radius:38px;
+    padding:14px 12px 18px; box-shadow:0 30px 60px rgba(0,0,0,.45);
+  }
+  .phone .notch{width:110px; height:6px; border-radius:3px; background:#274b61; margin:2px auto 14px}
+  .phone .screen{background:#0d2231; border-radius:26px; padding:16px 14px; min-height:430px; display:flex; flex-direction:column; gap:12px}
+  .phone .appbar{display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; color:#7fa3b5; letter-spacing:.08em}
+  .risk-banner{
+    background:var(--red); color:#fff; border-radius:12px; padding:10px 12px;
+    font-weight:800; font-size:14px; letter-spacing:.04em; display:flex; justify-content:space-between; align-items:center;
+  }
+  .risk-banner span:last-child{font-family:var(--mono); font-weight:600; font-size:12px; background:rgba(255,255,255,.18); padding:3px 8px; border-radius:6px}
+  .bubble{background:#1a3547; color:#e6f0f3; border-radius:16px 16px 16px 4px; padding:12px 14px; font-size:14.5px; line-height:1.5}
+  .bubble .from{font-family:var(--mono); font-size:11px; color:#8fb0bd; display:block; margin-bottom:6px}
+  .bubble .fake-link{color:#7cc7ff; text-decoration:underline; word-break:break-all}
+  .flag-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+  .flag-list li{
+    font-size:13px; color:#f3d9a4; background:rgba(214,164,32,.12); border:1px solid rgba(214,164,32,.35);
+    border-radius:9px; padding:7px 10px; display:flex; gap:8px; align-items:baseline;
+  }
+  .flag-list li::before{content:"▲"; font-size:9px; color:#e8b93c}
+  .hash-box{font-family:var(--mono); font-size:11px; color:#9fd8c8; background:#081a12; border:1px solid #1d4d3a; border-radius:10px; padding:9px 11px; word-break:break-all; line-height:1.6}
+  .hash-box b{color:#5eead4; font-weight:600}
+  .phone-actions{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:auto}
+  .phone-actions span{
+    text-align:center; font-size:12.5px; font-weight:700; padding:10px 4px; border-radius:10px;
+    background:#1a3547; color:#d7e7ec; border:1px solid #2b4f68;
+  }
+  .phone-actions span.hot{background:var(--teal); border-color:var(--teal); color:#fff}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0}
+  section.tight{padding:44px 0}
+  .sec-head{max-width:720px; margin-bottom:34px}
+  .sec-head .tag{font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; color:var(--teal); font-weight:600; margin:0 0 10px}
+  @media (prefers-color-scheme: dark){ .sec-head .tag{color:var(--teal-bright)} }
+  h2{font-size:clamp(28px, 3.8vw, 38px); line-height:1.15; font-weight:800; letter-spacing:-.01em; margin:0 0 12px}
+  .sec-head p{color:var(--muted); font-size:18px; margin:0}
+
+  /* Steps */
+  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px}
+  .step .num{
+    font-family:var(--mono); font-weight:600; font-size:14px; color:var(--teal);
+    border:1.5px solid var(--teal); width:38px; height:38px; border-radius:50%;
+    display:grid; place-items:center; margin-bottom:16px;
+  }
+  .step h3{font-size:20px; margin:0 0 8px; font-weight:800}
+  .step p{margin:0; color:var(--muted); font-size:16px}
+
+  /* Checker */
+  .checker-band{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .checker{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start}
+  @media (max-width:860px){ .checker{grid-template-columns:1fr} }
+  .checker label{font-weight:700; display:block; margin-bottom:8px}
+  .checker textarea{
+    width:100%; min-height:170px; resize:vertical; border-radius:14px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink); font-family:var(--font); font-size:16px; padding:14px; line-height:1.5;
+  }
+  .checker textarea:focus{outline:2px solid var(--teal); outline-offset:1px}
+  .checker .hint{font-size:14px; color:var(--muted); margin:8px 0 14px}
+  .sample-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .chip{
+    font-family:var(--font); font-size:14px; font-weight:600; padding:9px 14px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink-2); cursor:pointer; min-height:40px;
+  }
+  .chip:hover{border-color:var(--teal); color:var(--teal-dark)}
+  .result{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    min-height:280px;
+  }
+  .result .empty{color:var(--muted); font-size:16px}
+  .verdict{font-size:22px; font-weight:900; letter-spacing:.01em; margin:0 0 4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .verdict .score{font-family:var(--mono); font-size:13px; font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid currentColor}
+  .verdict.high{color:var(--red)} .verdict.med{color:var(--amber)} .verdict.low{color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .verdict.low{color:var(--teal-bright)} }
+  .result ul.signals{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+  .result ul.signals li{font-size:15px; padding:9px 12px; border-radius:9px; background:var(--surface-2); display:flex; gap:9px; align-items:baseline}
+  .result ul.signals li::before{content:"—"; color:var(--muted)}
+  .result .advice{margin:16px 0 0; font-size:15.5px; color:var(--ink-2); border-top:1px dashed var(--line); padding-top:14px}
+
+  /* Vault record */
+  .vault-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:32px; align-items:start}
+  @media (max-width:860px){ .vault-grid{grid-template-columns:1fr} }
+  .record{
+    background:var(--navy); color:#dbe9ee; border-radius:var(--radius); padding:24px; font-size:15px;
+    box-shadow:0 16px 34px rgba(6,20,30,.25);
+  }
+  .record h3{color:#fff; margin:0 0 4px; font-size:18px}
+  .record .sub{font-family:var(--mono); font-size:12px; color:#8fb0bd; margin:0 0 18px}
+  .record dl{margin:0; display:grid; grid-template-columns:118px 1fr; row-gap:11px; column-gap:14px}
+  .record dt{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; color:#7fa3b5; padding-top:2px}
+  .record dd{margin:0; word-break:break-word}
+  .record dd.mono{font-size:12.5px; color:#9fd8c8}
+  .pill{display:inline-block; font-family:var(--mono); font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px; letter-spacing:.03em}
+  .pill.red{background:#4a1712; color:#ffb4a8; border:1px solid #7a2d24}
+  .pill.teal{background:#0d2f28; color:#5eead4; border:1px solid #1d5c4d}
+  .record .copyrow{margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .btn-small{padding:9px 14px; font-size:14px; border-radius:9px; min-height:40px}
+  .btn-outline-light{background:transparent; color:#dbe9ee; border:1px solid #33586e}
+  .copy-status{font-size:13.5px; color:#9fd8c8; font-family:var(--mono)}
+  .vault-points{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:20px}
+  .vault-points li{display:flex; gap:14px}
+  .vault-points .tick{
+    flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:var(--green-bg);
+    color:var(--teal-dark); display:grid; place-items:center; font-weight:900; font-size:15px; margin-top:2px;
+  }
+  @media (prefers-color-scheme: dark){ .vault-points .tick{color:var(--teal-bright)} }
+  .vault-points h3{margin:0 0 4px; font-size:18px; font-weight:800}
+  .vault-points p{margin:0; color:var(--muted); font-size:16px}
+
+  /* Filing */
+  .filing{display:grid; grid-template-columns:1.05fr .95fr; gap:32px; align-items:center}
+  @media (max-width:860px){ .filing{grid-template-columns:1fr} }
+  .filing ol{margin:18px 0 0; padding:0; list-style:none; counter-reset:f; display:flex; flex-direction:column; gap:14px}
+  .filing ol li{counter-increment:f; display:flex; gap:13px; font-size:16.5px; color:var(--ink-2)}
+  .filing ol li::before{
+    content:counter(f); flex:0 0 auto; font-family:var(--mono); font-weight:600; font-size:13px;
+    width:28px; height:28px; border-radius:50%; background:var(--surface-2); border:1px solid var(--line);
+    display:grid; place-items:center; color:var(--teal-dark); margin-top:1px;
+  }
+  @media (prefers-color-scheme: dark){ .filing ol li::before{color:var(--teal-bright)} }
+  .filing-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .filing-card h3{margin:0 0 2px; font-size:17px}
+  .filing-card .sub{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0 0 16px}
+  .filing-card .row{display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-top:1px solid var(--line); font-size:15px}
+  .filing-card .row span:first-child{color:var(--muted)}
+  .filing-card .row span:last-child{font-weight:700; text-align:right}
+
+  /* Waitlist */
+  .waitlist{background:var(--navy); color:#eaf3f5; border-radius:26px; padding:44px 36px; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center}
+  @media (max-width:860px){ .waitlist{grid-template-columns:1fr; padding:34px 24px} }
+  .waitlist h2{color:#fff; margin-bottom:10px}
+  .waitlist p{color:#b9cfd8; margin:0; font-size:17px}
+  .waitlist form{display:flex; flex-direction:column; gap:12px}
+  .waitlist label{font-weight:700; font-size:15px; color:#d7e7ec}
+  .waitlist input[type="email"], .waitlist input[type="text"]{
+    width:100%; border-radius:12px; border:1.5px solid #2b4f68; background:#0d2231; color:#fff;
+    font-size:16px; padding:13px 14px; font-family:var(--font);
+  }
+  .waitlist input::placeholder{color:#6f93a5}
+  .waitlist input:focus{outline:2px solid var(--teal-bright); outline-offset:1px}
+  .waitlist .fine{font-size:13.5px; color:#8fb0bd; margin:0}
+  .form-msg{font-size:15px; font-weight:600; min-height:22px; margin:0}
+  .form-msg.ok{color:#5eead4} .form-msg.err{color:#ffb4a8}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  details{border:1px solid var(--line); background:var(--surface); border-radius:14px; margin-bottom:12px}
+  details summary{
+    cursor:pointer; font-weight:700; font-size:17px; padding:16px 20px; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; font-family:var(--mono); font-size:20px; color:var(--teal); flex:0 0 auto}
+  details[open ] summary::after{content:"–"}
+  details .a{padding:0 20px 18px; color:var(--muted); font-size:16px}
+  details .a p{margin:0}
+
+  footer.site{border-top:1px solid var(--line); padding:36px 0 44px; margin-top:8px}
+  .foot{display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; justify-content:space-between}
+  .foot p{margin:0; color:var(--muted); font-size:14.5px; max-width:46em}
+  .foot .mono{font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="wordmark" href="#top" aria-label="Trakbak home">
+      <span class="mark">T/</span>
+      <span>TRAKBAK<small>trakbak.net</small></span>
+    </a>
+    <nav aria-label="Site">
+      <a href="#how">How it works</a>
+      <a href="#checker">Try the checker</a>
+      <a href="#vault">Evidence vault</a>
+      <a href="#filing">Filing help</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-nav" href="#waitlist">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="domain-line"><span class="dot" aria-hidden="true"></span> PRE-LAUNCH · THE REAL ADDRESS IS trakbak.net</p>
+        <h1>Scam texts get <span class="hl">screened</span>, saved, and reported — not just deleted.</h1>
+        <p class="lede">Trakbak is a subscription app that screens suspicious texts and calls the moment they land, flags exactly why they look wrong, and keeps them in a tamper-evident vault — so when you're ready to report, the evidence is already built.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+          <a class="btn btn-light" href="#checker">Try the demo checker</a>
+        </div>
+        <p class="hero-note"><strong>Built for the phone you already carry.</strong> iPhone first, Android to follow. The native app screens messages as they arrive — this website is where you get in line for it.</p>
+      </div>
+      <div class="phone-zone" aria-hidden="true">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="appbar"><span>TRAKBAK · INBOX</span><span>SCREENING ON</span></div>
+            <div class="risk-banner"><span>⚠ HIGH RISK</span><span>DO NOT TAP</span></div>
+            <div class="bubble">
+              <span class="from">+1 (888) 555-0147 · TODAY 9:41 AM</span>
+              USPS: Your package is held at the warehouse due to an incomplete address. Confirm within 12 hours or it will be returned: <span class="fake-link">usps-redelivery-track.com/confirm</span>
+            </div>
+            <ul class="flag-list">
+              <li>Sender is not a USPS number or short code</li>
+              <li>Link domain imitates USPS — it isn't usps.com</li>
+              <li>12-hour deadline pressure to act before you think</li>
+            </ul>
+            <div class="hash-box">SAVED TO VAULT · EVIDENCE #TB-1042<br>SHA-256 <b>9f2c…a41d</b> · LOGGED 9:41 AM CT</div>
+            <div class="phone-actions"><span>Block</span><span class="hot">In vault ✓</span><span>File report</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="tag">HOW IT WORKS</p>
+        <h2>Three things happen to every suspicious message</h2>
+        <p>Most people delete a scam text and lose the only proof it ever existed. Trakbak runs the opposite play.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>It gets screened</h3>
+          <p>Incoming texts and calls are checked against the patterns scams actually use — impersonated brands, look-alike links, deadline pressure, payment demands. You get a plain-language verdict and the reasons behind it, not just a spam folder you never open.</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>It gets logged as evidence</h3>
+          <p>Flagged items are saved to your vault with the sender, the full text, the time it arrived, and a SHA-256 hash of the record. If the record changes, the hash changes — that's what makes it evidence instead of a screenshot anyone could have edited.</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>It gets filed</h3>
+          <p>When you want to act, the Filing Assistant turns your vault records into a prepared report — the facts organized, the evidence attached — ready to submit to the FTC, your state attorney general, or your carrier. You review and approve every word before anything goes out.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKER -->
+  <section id="checker" class="checker-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="tag">TRY IT — DEMO CHECKER</p>
+        <h2>Paste a suspicious text. See what Trakbak sees.</h2>
+        <p>This is a small, on-device taste of the screening logic. It runs entirely in your browser — nothing you paste is sent or saved anywhere.</p>
+      </div>
+      <div class="checker">
+        <div>
+          <label for="msgInput">Message to check</label>
+          <textarea id="msgInput" placeholder="Paste the text message here — the exact wording, including any link."></textarea>
+          <p class="hint">Tip: the exact wording matters. Scams give themselves away in the details.</p>
+          <button class="btn btn-primary" id="checkBtn" type="button">Check this message</button>
+          <div class="sample-row" aria-label="Load a sample message">
+            <button class="chip" type="button" data-sample="bank">Sample: bank alert</button>
+            <button class="chip" type="button" data-sample="delivery">Sample: delivery hold</button>
+            <button class="chip" type="button" data-sample="clean">Sample: a normal text</button>
+          </div>
+        </div>
+        <div class="result" id="resultBox" aria-live="polite">
+          <p class="empty">Your verdict will appear here — the risk level, every signal the checker found, and what to do next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VAULT -->
+  <section id="vault">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="tag">THE EVIDENCE VAULT</p>
+        <h2>A record that can prove itself</h2>
+        <p>Anyone can screenshot a text. A Trakbak record carries its own proof it hasn't been altered since the moment it was logged.</p>
+      </div>
+      <div class="vault-grid">
+        <div class="record" aria-label="Example vault record">
+          <h3>Vault record — example</h3>
+          <p class="sub">WHAT A LOGGED ITEM LOOKS LIKE</p>
+          <dl>
+            <dt>EVIDENCE #</dt><dd class="mono">TB-1042</dd>
+            <dt>RECEIVED</dt><dd>Dec 10, 2026 · 9:41 AM CT</dd>
+            <dt>SENDER</dt><dd class="mono">+1 (888) 555-0147</dd>
+            <dt>TYPE</dt><dd>Text message — delivery impersonation</dd>
+            <dt>VERDICT</dt><dd><span class="pill red">HIGH RISK</span></dd>
+            <dt>SHA-256</dt><dd class="mono" id="hashValue">9f2c7be14d08c3f5a6e0921bd47c88e05f31a9c2d74b6e0183f5c29aa07ea41d</dd>
+            <dt>STATUS</dt><dd><span class="pill teal">SEALED IN VAULT</span></dd>
+          </dl>
+          <div class="copyrow">
+            <button class="btn btn-outline-light btn-small" id="copyHashBtn" type="button">Copy the hash</button>
+            <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+          </div>
+        </div>
+        <ul class="vault-points">
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <div>
+              <h3>Hashed at the moment it's logged</h3>
+              <p>Every record gets a SHA-256 fingerprint of its contents when it enters the vault. Change one character later and the fingerprint no longer matches — alteration is detectable, not debatable.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <div>
+              <h3>Nothing is auto-deleted</h3>
+              <p>Scammers count on you clearing your inbox. Your vault keeps the record — sender, message, timestamp, verdict — for as long as your subscription is active, even after you block the number.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <div>
+              <h3>Exports are exactly what's in the vault</h3>
+              <p>When you copy or download a record for a report, you get the logged text as-is. If you edit a filing draft, the checks re-run against your edited version and say so honestly if it's no longer verified.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">✓</span>
+            <div>
+              <h3>Screenshots count too</h3>
+              <p>Got the scam as a photo — a letter, a pop-up, someone else's phone? Trakbak reads screenshots (including the HEIC photos an iPhone takes) and turns them into vault records the same way.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILING -->
+  <section id="filing" class="checker-band" style="border-bottom:none">
+    <div class="wrap">
+      <div class="filing">
+        <div>
+          <div class="sec-head" style="margin-bottom:0">
+            <p class="tag">FILING ASSISTANT</p>
+            <h2>Reporting a scam shouldn't be a second job</h2>
+            <p style="color:var(--muted); font-size:18px; margin:0">Most scam reports die in a blank form. The Filing Assistant starts from your vault — the facts are already there — and walks you through the rest.</p>
+          </div>
+          <ol>
+            <li><span><strong>Pick the record.</strong> One tap pulls the sender, message, timestamp, and hash straight from the vault. No retyping, no digging through your inbox.</span></li>
+            <li><span><strong>Answer a short interview.</strong> Did you tap the link? Send money? Share a code? The assistant asks only what the report actually needs.</span></li>
+            <li><span><strong>Review the prepared filing.</strong> You read the exact text that will be submitted and edit anything that's off — the accuracy checks run against your final version.</span></li>
+            <li><span><strong>File it, or take it with you.</strong> Submit to the FTC, your state attorney general, or your carrier — or download the packet and hand it to your bank or local police.</span></li>
+          </ol>
+        </div>
+        <div class="filing-card" aria-label="Example prepared filing summary">
+          <h3>Prepared filing — example</h3>
+          <p class="sub">READY FOR YOUR REVIEW</p>
+          <div class="row"><span>Based on</span><span>Vault record TB-1042</span></div>
+          <div class="row"><span>Report type</span><span>Impostor / delivery scam</span></div>
+          <div class="row"><span>Money lost</span><span>None — link not tapped</span></div>
+          <div class="row"><span>Evidence attached</span><span>Message + SHA-256 hash</span></div>
+          <div class="row"><span>Ready for</span><span>FTC · State AG · Carrier</span></div>
+          <div class="row"><span>Status</span><span>Awaiting your approval</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section id="waitlist" class="tight">
+    <div class="wrap">
+      <div class="waitlist">
+        <div>
+          <h2>Get in line for launch</h2>
+          <p>Trakbak is in final preparation for iPhone. Join the waitlist and you'll get one email when it's ready to download — plus early-access invites as they open. No spam about anything else; we'd be poor hosts for an anti-scam app if we sent any.</p>
+        </div>
+        <form id="waitlistForm" novalidate>
+          <div>
+            <label for="wlName">Your name</label>
+            <input type="text" id="wlName" name="name" autocomplete="name" placeholder="Full name" />
+          </div>
+          <div>
+            <label for="wlEmail">Email address</label>
+            <input type="email" id="wlEmail" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="wlPhone">Phone you want protected</label>
+            <input type="text" id="wlPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="iPhone or Android" />
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Join the waitlist</button>
+          <p class="form-msg" id="formMsg" aria-live="polite"></p>
+          <p class="fine">Submitting opens your email app with a pre-written signup addressed to us — nothing is stored on this website. Prefer to write it yourself? Email <span class="mono">spherelogistics@outlook.com</span> with the subject “Trakbak waitlist.”</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="tight">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="tag">QUESTIONS</p>
+        <h2>Straight answers</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>When does Trakbak launch?</summary>
+          <div class="a"><p>The iPhone app is in final preparation now. Waitlist members get the launch email and early-access invites first. Android follows — the waitlist form asks which phone you carry so both groups hear their own news.</p></div>
+        </details>
+        <details>
+          <summary>Why not just use my phone's built-in spam filter?</summary>
+          <div class="a"><p>Built-in filters quietly move messages to a junk folder and eventually delete them — along with the sender's number, the exact wording, and any proof the message existed. Trakbak explains its verdict in plain language and preserves the message as hashed evidence you can report from. Filtering hides the problem; Trakbak documents it.</p></div>
+        </details>
+        <details>
+          <summary>What does the hash actually prove?</summary>
+          <div class="a"><p>When a record enters the vault, Trakbak computes a SHA-256 fingerprint of its contents. Anyone holding the record later can recompute the fingerprint: if it matches, the record is word-for-word what was logged; if even one character changed, it won't match. It's the same technique courts and software distributors use to show a file hasn't been tampered with.</p></div>
+        </details>
+        <details>
+          <summary>Does Trakbak read all my messages?</summary>
+          <div class="a"><p>The app screens messages to protect you — that's the job you hired it for. Your vault belongs to you: records are kept for your reports and exports, and this website collects nothing at all. The waitlist works through your own email app precisely so there's no signup database sitting on a web page.</p></div>
+        </details>
+        <details>
+          <summary>Is Trakbak a law firm? Will it sue scammers for me?</summary>
+          <div class="a"><p>No. Trakbak is a screening and evidence tool, not a law firm, and it doesn't give legal advice. What it does is make your reports to the FTC, your state attorney general, your carrier, your bank, or the police complete and credible — real evidence, organized — which is what those agencies ask for and rarely get.</p></div>
+        </details>
+        <details>
+          <summary>What will it cost?</summary>
+          <div class="a"><p>Trakbak is a subscription app. Final pricing will be announced to the waitlist before launch — no price is being quoted or collected today, and joining the waitlist costs nothing and commits you to nothing.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <a class="wordmark" href="#top" style="margin-bottom:10px">
+        <span class="mark">T/</span>
+        <span>TRAKBAK<small>trakbak.net</small></span>
+      </a>
+      <p>Trakbak is in pre-launch in Brownstown, Illinois. Sphere Logistics Technologies Inc. has been filed with the State of Illinois and is currently in state review. The app is not yet available for download, and nothing on this page is legal advice.</p>
+    </div>
+    <p class="mono">trakbak.net<br>Waitlist: spherelogistics@outlook.com</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Demo checker ---------- */
+  var SAMPLES = {
+    bank: "ALERT: Your account has been locked due to unusual activity. Verify your identity immediately to avoid closure: secure-bankofamerica-verify.com/unlock — enter your card number and PIN to restore access.",
+    delivery: "USPS: Your package is held at the warehouse due to an incomplete address. Confirm within 12 hours or it will be returned: usps-redelivery-track.com/confirm",
+    clean: "Hey, running about 10 minutes late — stuck behind a slow truck on 70. Grab me a coffee if you get there first?"
+  };
+
+  var RULES = [
+    { re: /(verify|confirm|unlock|restore|reactivate|suspended|locked|unauthori[sz]ed|unusual activity)/i,
+      label: "Account-threat language — real banks and agencies don't unlock accounts from a text link",
+      pts: 2 },
+    { re: /(within \d+\s*(hours?|hrs?|minutes?|mins?)|act now|immediately|urgent|final notice|last chance|expires? (today|soon)|or (it|your|the) .{0,24}(returned|closed|cancelled|deleted))/i,
+      label: "Deadline pressure — a short clock is there to stop you thinking",
+      pts: 2 },
+    { re: /https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|info|xyz|top|click|live|online|site|shop)\b/i,
+      label: "Contains a link — check the domain letter by letter before trusting it",
+      pts: 1 },
+    { re: /\b(usps|fedex|ups|amazon|apple|irs|social security|medicare|bank|chase|wells fargo|paypal|venmo|cash ?app|walmart|target|netflix|microsoft)\b/i,
+      label: "Names a well-known brand or agency — the most common impersonation targets",
+      pts: 1 },
+    { re: /(gift ?cards?|bitcoin|crypto|wire (transfer|money)|zelle|cash ?app|prepaid|payment of|send (money|\$)|pay \$?\d)/i,
+      label: "Pushes an untraceable payment method — gift cards, crypto, or wire",
+      pts: 3 },
+    { re: /(pin|password|ssn|social security number|card number|verification code|one-time code|otp| cvv)/i,
+      label: "Asks for a PIN, password, or verification code — no legitimate sender does this by text",
+      pts: 3 },
+    { re: /(you('ve| have) won|winner|prize|lottery|sweepstakes|free (iphone|money|cash|\$)|claim your)/i,
+      label: "Prize or free-money hook — a classic lure with no real contest behind it",
+      pts: 2 },
+    { re: /(package|parcel|delivery|shipment|tracking|held at|warehouse|redeliver)/i,
+      label: "Delivery-problem story — the single most copied scam script right now",
+      pts: 1 },
+    { re: /(\$\s?\d[\d,]*(\.\d{2})?|\d+\s*(dollars|usd))/i,
+      label: "Throws a dollar figure at you — money amounts are used to force a reaction",
+      pts: 1 },
+    { re: /(call (us|now|immediately)|reply (yes|stop|now)|text (back|yes)|respond (now|immediately))/i,
+      label: "Demands an immediate reply or callback",
+      pts: 1 }
+  ];
+
+  // Look-alike domain check: brand name inside a domain that isn't the brand's real domain.
+  var BRAND_DOMAINS = {
+    usps: ["usps.com"], fedex: ["fedex.com"], ups: ["ups.com"], amazon: ["amazon.com"],
+    paypal: ["paypal.com"], chase: ["chase.com"], netflix: ["netflix.com"], apple: ["apple.com"],
+    microsoft: ["microsoft.com"], walmart: ["walmart.com"], target: ["target.com"]
+  };
+  function lookAlike(text){
+    var found = [];
+    var lower = text.toLowerCase();
+    var urlRe = /(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+\.[a-z]{2,})(?:\/[^\s]*)?/gi;
+    var m;
+    while ((m = urlRe.exec(lower)) !== null){
+      var domain = m[1];
+      for (var brand in BRAND_DOMAINS){
+        if (domain.indexOf(brand) !== -1 && BRAND_DOMAINS[brand].indexOf(domain) === -1){
+          found.push("Look-alike link: “" + domain + "” uses the name “" + brand + "” but is not " + BRAND_DOMAINS[brand][0]);
+        }
+      }
+    }
+    return found;
+  }
+
+  var input = document.getElementById("msgInput");
+  var box = document.getElementById("resultBox");
+
+  function check(){
+    var text = (input.value || "").trim();
+    if (!text){
+      box.innerHTML = '<p class="empty">Paste a message first — or load one of the samples — and the verdict will appear here.</p>';
+      input.focus();
+      return;
+    }
+    var score = 0, signals = [];
+    RULES.forEach(function(r){
+      if (r.re.test(text)){ score += r.pts; signals.push(r.label); }
+    });
+    lookAlike(text).forEach(function(s){ score += 3; signals.push(s); });
+
+    var level, cls, advice;
+    if (score >= 5){
+      level = "HIGH RISK"; cls = "high";
+      advice = "Do not tap any link, do not reply, and do not call any number in the message. If it names your bank or a company you use, contact them through their official app or the number on your card. In the Trakbak app, this message would be blocked, hashed, and saved to your vault ready to report.";
+    } else if (score >= 2){
+      level = "SUSPICIOUS"; cls = "med";
+      advice = "Treat this as unproven. Don't use any link or number in the message itself — go to the company's real app or website on your own and check there. If it turns out to be a scam, this is exactly the kind of message Trakbak keeps as evidence instead of letting you delete it.";
+    } else {
+      level = "NO RED FLAGS FOUND"; cls = "low";
+      advice = "This checker found none of the common scam signals in that text. That is not a guarantee — new scripts appear constantly — but nothing here matches the known patterns. The full app checks more signals, including the sender's history.";
+    }
+
+    var html = '<p class="verdict ' + cls + '">' + level + ' <span class="score">SIGNAL SCORE ' + score + '</span></p>';
+    if (signals.length){
+      html += '<ul class="signals">';
+      signals.forEach(function(s){
+        html += '<li>' + s.replace(/</g, "&lt;") + '</li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p style="margin:12px 0 0; color:var(--muted)">No known scam patterns matched.</p>';
+    }
+    html += '<p class="advice">' + advice + '</p>';
+    box.innerHTML = html;
+  }
+
+  document.getElementById("checkBtn").addEventListener("click", check);
+  var chips = document.querySelectorAll("[data-sample]");
+  for (var i = 0; i < chips.length; i++){
+    chips[i].addEventListener("click", function(){
+      input.value = SAMPLES[this.getAttribute("data-sample")] || "";
+      check();
+    });
+  }
+
+  /* ---------- Copy hash ---------- */
+  var copyBtn = document.getElementById("copyHashBtn");
+  var copyStatus = document.getElementById("copyStatus");
+  copyBtn.addEventListener("click", function(){
+    var hash = document.getElementById("hashValue").textContent.trim();
+    function done(ok){ copyStatus.textContent = ok ? "Copied ✓" : "Copy blocked — long-press the hash to copy it"; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(hash).then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  });
+
+  /* ---------- Waitlist (mailto — nothing is stored on this site) ---------- */
+  var form = document.getElementById("waitlistForm");
+  var msg = document.getElementById("formMsg");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("wlName").value.trim();
+    var email = document.getElementById("wlEmail").value.trim();
+    var phone = document.getElementById("wlPhone").value.trim();
+    if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1){
+      msg.className = "form-msg err";
+      msg.textContent = "That email doesn't look complete — check it and try again.";
+      document.getElementById("wlEmail").focus();
+      return;
+    }
+    var subject = encodeURIComponent("Trakbak waitlist signup");
+    var body = encodeURIComponent(
+      "Please add me to the Trakbak waitlist.\n\n" +
+      "Name: " + (name || "(not given)") + "\n" +
+      "Email: " + email + "\n" +
+      "Phone I want protected: " + (phone || "(not given)") + "\n"
+    );
+    msg.className = "form-msg ok";
+    msg.textContent = "Opening your email app with the signup ready — just press Send there and you're on the list.";
+    var mailLink = document.createElement("a");
+    mailLink.href = "mailto:spherelogistics@outlook.com?subject=" + subject + "&body=" + body;
+    mailLink.style.display = "none";
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+  });
+})();
+</script>
+</body>
+</html>
